@@ -49,6 +49,24 @@ is_health = new_df['통합 분류1'].str.contains('건강', na=False)
 # 건강 관련 기사를 쓴 언론사별 기사 개수 (많이 쓴 순으로 자동 정렬)
 health_rank = new_df.loc[is_health, '언론사'].value_counts()
 
-print("---노인 건강 관련 기사 작성 언론사 순위---")
-print(health_rank)
+# print("---노인 건강 관련 기사 작성 언론사 순위---")
+# print(health_rank)
 #---------------------------------------------------------------------------------------------------------#
+# 시각화 (헬스 랭크 상위 10개를 앞 변수로 저장)
+
+top_health_rank = health_rank.head(10)
+
+plt.figure(figsize=(10, 6)) # 10대 6 비율로 만들겠다 도화지 마련하기
+
+plt.bar(top_health_rank.index, top_health_rank.values, color='skyblue', edgecolor='black')
+
+# 4. 그래프 꾸미기
+plt.title('노인 건강 관련 기사 작성 언론사 TOP 10', fontsize=16, fontweight='bold', pad=15)
+plt.xlabel('언론사', fontsize=12, labelpad=10)
+plt.ylabel('기사 수 (개)', fontsize=12, labelpad=10)
+plt.xticks(rotation=45, ha='right') # 언론사 이름이 겹치지 않도록 45도 회전
+plt.grid(axis='y', linestyle='--', alpha=0.7) # y축 기준 점선 배경 추가
+
+# 5. 그래프 출력
+plt.tight_layout() # 글자나 레이아웃이 잘리지 않도록 자동 조정
+plt.show()
